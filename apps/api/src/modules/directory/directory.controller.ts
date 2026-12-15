@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
-import type { UpdateDirectoryDto } from './dto/update-directory.dto.js';
+import { UpdateDirectoryDto } from './dto/update-directory.dto.js';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { DirectoryService } from './directory.service.js';
 

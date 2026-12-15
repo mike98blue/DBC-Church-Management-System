@@ -90,7 +90,8 @@ import { SmsService } from './modules/sms/sms.service.js';
     DuplicateController,
   ],
   providers: [
-    { provide: APP_GUARD, useClass: RateLimitGuard },
+    // Built by factory: its constructor takes plain options that Nest cannot inject.
+    { provide: APP_GUARD, useFactory: () => new RateLimitGuard() },
     { provide: APP_GUARD, useClass: OidcAuthGuard },
     AuditService,
     AuditViewerService,

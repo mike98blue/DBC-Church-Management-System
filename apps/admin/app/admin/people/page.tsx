@@ -4,10 +4,11 @@ import Link from 'next/link';
 export default async function AdminPeoplePage({
   searchParams,
 }: {
-  searchParams?: { q?: string; page?: string };
+  searchParams: Promise<{ q?: string; page?: string }>;
 }) {
-  const q = searchParams?.q ?? '';
-  const page = Number(searchParams?.page ?? '1');
+  const query = await searchParams;
+  const q = query.q ?? '';
+  const page = Number(query.page ?? '1');
   const limit = 20;
   const offset = (page - 1) * limit;
 

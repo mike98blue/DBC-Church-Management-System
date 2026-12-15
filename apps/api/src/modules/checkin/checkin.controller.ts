@@ -12,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
-import type { CheckInDto, CheckOutDto } from './dto/checkin.dto.js';
+import { CheckInDto, CheckOutDto } from './dto/checkin.dto.js';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CheckinService } from './checkin.service.js';
 

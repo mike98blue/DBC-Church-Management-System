@@ -11,11 +11,7 @@ import {
 } from '@nestjs/common';
 import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
-import type {
-  AddServiceItemDto,
-  CreateServiceDto,
-  CreateSongDto,
-} from './dto/create-worship.dto.js';
+import { AddServiceItemDto, CreateServiceDto, CreateSongDto } from './dto/create-worship.dto.js';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { WorshipService } from './worship.service.js';
 

@@ -3,9 +3,10 @@ import { apiFetch } from '@/lib/api';
 export default async function AdminHouseholdsPage({
   searchParams,
 }: {
-  searchParams?: { q?: string };
+  searchParams: Promise<{ q?: string }>;
 }) {
-  const q = searchParams?.q ?? '';
+  const { q: query } = await searchParams;
+  const q = query ?? '';
   let households: { id: string; name: string; members?: { personId: string }[] }[] = [];
   try {
     const data = await apiFetch<{ id: string; name: string }[]>('/api/v1/households');

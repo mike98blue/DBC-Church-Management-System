@@ -1,8 +1,13 @@
 import { apiFetch } from '@/lib/api';
 import Link from 'next/link';
 
-export default async function AdminGroupsPage({ searchParams }: { searchParams?: { q?: string } }) {
-  const q = searchParams?.q ?? '';
+export default async function AdminGroupsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q: query } = await searchParams;
+  const q = query ?? '';
   let groups: { id: string; name: string; type: string }[] = [];
   try {
     groups = await apiFetch<{ id: string; name: string; type: string }[]>('/api/v1/groups');

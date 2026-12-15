@@ -1,7 +1,7 @@
 import { Body, Controller, HttpCode, Post, UsePipes, ValidationPipe } from '@nestjs/common';
 import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
-import type { DuplicateCheckDto } from './dto/duplicate-check.dto.js';
+import { DuplicateCheckDto } from './dto/duplicate-check.dto.js';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { DuplicateService } from './duplicate.service.js';
 

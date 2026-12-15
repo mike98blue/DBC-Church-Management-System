@@ -3,9 +3,10 @@ import { apiFetch } from '@/lib/api';
 export default async function AdminDirectoryPage({
   searchParams,
 }: {
-  searchParams?: { q?: string };
+  searchParams: Promise<{ q?: string }>;
 }) {
-  const q = searchParams?.q ?? '';
+  const { q: query } = await searchParams;
+  const q = query ?? '';
   let entries: { id: string; firstName: string; lastName: string }[] = [];
   try {
     const path = q ? `/api/v1/directory?q=${encodeURIComponent(q)}` : '/api/v1/directory';
