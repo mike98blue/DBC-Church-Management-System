@@ -8,13 +8,16 @@ allowBuilds:
 
 overrides:
   postcss: ^8.5.18
-  sharp: ^0.35.4
+  sharp: ^0.35.5
   js-yaml: ^4.3.2
-  multer: ^2.3.0
+  multer: ^2.5.0
   esbuild: ^0.25.0
   dompurify: ^3.4.13
   'next@16.3.2': '16.3.4'
   qs: ^6.16.0
+  proxy-addr: ^2.0.8
+  body-parser: ^2.4.0
+  source-map-js: ^1.2.2
   typescript: ^5.9.3
   'typescript@>=7.0.0': ^5.9.3
   eslint: ^9.39.5
