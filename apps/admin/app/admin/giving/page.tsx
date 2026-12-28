@@ -1,78 +1,102 @@
+import { ActionForm } from '@/components/ActionForm';
+import { PersonSelect } from '@/components/PersonSelect';
 import { apiFetch } from '@/lib/api';
+import { listAllPeople } from '@/lib/people';
+import { formatDateTime } from '@/lib/time';
 
 export default async function AdminGivingPage() {
-  let funds: { id: string; name: string }[] = [];
-  let contributions: { id: string; amountCents: number; status: string }[] = [];
-  try {
-    funds = await apiFetch<{ id: string; name: string }[]>('/api/v1/giving/funds');
-    if (!Array.isArray(funds)) funds = [];
-  } catch {}
-  try {
-    contributions = await apiFetch<{ id: string; amountCents: number; status: string }[]>(
+  const [funds, contributions, people] = await Promise.all([
+    apiFetch<{ id: string; name: string }[]>('/api/v1/giving/funds'),
+    apiFetch<{ id: string; amountCents: number; status: string; createdAt: string }[]>(
       '/api/v1/giving/contributions',
-    );
-    if (!Array.isArray(contributions)) contributions = [];
-  } catch {}
+    ),
+    listAllPeople(),
+  ]);
+  const recent = [...contributions]
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, 20);
 
   return (
     <main>
-      <h1>Giving — Finance Admin</h1>
-      <h2>Funds</h2>
-      {funds.length > 0 ? (
+      <h1>Giving</h1>
+      <section>
+        <h2>Record a cash or check gift</h2>
+        {funds.length > 0 ? (
+          <ActionForm
+            path="/api/v1/giving/contributions/manual"
+            submit="Record gift"
+            success="Gift recorded."
+          >
+            <PersonSelect people={people} name="donorPersonId" label="Donor" />
+            <label>
+              Fund
+              <select name="fundId">
+                {funds.map((fund) => (
+                  <option key={fund.id} value={fund.id}>
+                    {fund.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Amount ($)
+              <input name="amountDollars" type="number" min="0.01" step="0.01" required />
+            </label>
+            <label>
+              Method
+              <select name="method">
+                <option value="cash">Cash</option>
+                <option value="check">Check</option>
+              </select>
+            </label>
+            <label>
+              Check number (if a check)
+              <input name="checkNumber" maxLength={50} />
+            </label>
+          </ActionForm>
+        ) : (
+          <p>Add a fund first.</p>
+        )}
+      </section>
+      <section>
+        <h2>Recent gifts</h2>
+        {recent.length > 0 ? (
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recent.map((gift) => (
+                <tr key={gift.id}>
+                  <td>{formatDateTime(gift.createdAt)}</td>
+                  <td>${(gift.amountCents / 100).toFixed(2)}</td>
+                  <td>{gift.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p>No gifts recorded yet.</p>
+        )}
+      </section>
+      <section>
+        <h2>Funds</h2>
         <ul>
-          {funds.map((f) => (
-            <li key={f.id}>
-              {f.name} — <code>{f.id}</code>
-            </li>
+          {funds.map((fund) => (
+            <li key={fund.id}>{fund.name}</li>
           ))}
         </ul>
-      ) : (
-        <p>
-          No funds or API not running. Create via <code>POST /api/v1/giving/funds</code> (
-          <code>giving.manage</code>).
-        </p>
-      )}
-      <h2>Recent Contributions</h2>
-      {contributions.length > 0 ? (
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-          <thead>
-            <tr>
-              <th style={{ textAlign: 'left', borderBottom: '1px solid #ddd' }}>Amount</th>
-              <th style={{ textAlign: 'left', borderBottom: '1px solid #ddd' }}>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {contributions.slice(0, 10).map((c) => (
-              <tr key={c.id}>
-                <td>${(c.amountCents / 100).toFixed(2)}</td>
-                <td>{c.status}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ) : (
-        <p>No contributions yet.</p>
-      )}
-      <h2>Manual Entry (G-10)</h2>
-      <form style={{ display: 'grid', gap: '0.5rem', maxWidth: 400 }}>
-        <input name="donorPersonId" placeholder="Donor person ID (uuid)" required />
-        <input name="fundId" placeholder="Fund ID" required />
-        <input name="amountCents" type="number" placeholder="Amount cents" required />
-        <select name="method">
-          <option value="cash">cash</option>
-          <option value="check">check</option>
-        </select>
-        <input name="checkNumber" placeholder="Check # (if check)" />
-        <button type="submit" formAction="/api/v1/giving/contributions/manual" formMethod="post">
-          Record (giving.manage, audited)
-        </button>
-      </form>
-      <h2>Statements & Exports (G-12/G-11)</h2>
-      <p>
-        <code>GET /giving/export</code> and{' '}
-        <code>GET /giving/statements/:donorId?startDate=&amp;endDate=</code> (both audited,{' '}
-        <code>giving.export</code>).
-      </p>
+        <ActionForm path="/api/v1/giving/funds" submit="Add fund" success="Fund added.">
+          <label>
+            Fund name
+            <input name="name" required maxLength={150} />
+          </label>
+        </ActionForm>
+      </section>
     </main>
   );
 }

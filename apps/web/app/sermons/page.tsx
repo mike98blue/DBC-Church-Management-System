@@ -23,10 +23,7 @@ export default async function SermonsPage() {
           ))}
         </ul>
       ) : (
-        <p>
-          Sermon metadata from Payload CMS (<code>sermons</code> collection) — video hosted on
-          YouTube/Vimeo/Mux per blueprint §17. Run the CMS to see live entries.
-        </p>
+        <p>Sermons will be available here soon.</p>
       )}
     </main>
   );

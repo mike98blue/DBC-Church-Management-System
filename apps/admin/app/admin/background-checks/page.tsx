@@ -1,33 +1,38 @@
+import { ActionForm } from '@/components/ActionForm';
+import { PersonSelect } from '@/components/PersonSelect';
 import { apiFetch } from '@/lib/api';
+import { listAllPeople, nameLookup } from '@/lib/people';
 
 export default async function AdminBackgroundChecksPage() {
-  let checks: { id: string; personId: string; status: string }[] = [];
-  try {
-    checks = await apiFetch<{ id: string; personId: string; status: string }[]>(
-      '/api/v1/background-checks',
-    );
-    if (!Array.isArray(checks)) checks = [];
-  } catch {}
+  const [checks, people] = await Promise.all([
+    apiFetch<{ id: string; personId: string; status: string }[]>('/api/v1/background-checks'),
+    listAllPeople(),
+  ]);
+  const nameOf = nameLookup(people);
 
   return (
     <main>
-      <h1>Background Checks — Admin</h1>
-      <p>
-        Adapter stub — <code>POST /api/v1/background-checks</code> (
-        <code>backgroundcheck.manage</code>) with <code>personId</code>. Mock when{' '}
-        <code>BACKGROUNDCHECK_API_KEY</code> absent.
+      <h1>Background Checks</h1>
+      <p className="notice">
+        Simulated: no screening company is connected. Results here are not real and must not be
+        relied on.
       </p>
-      {checks.length > 0 ? (
+      <section>
+        <ActionForm
+          path="/api/v1/background-checks"
+          submit="Simulate a request"
+          success="Simulated request saved."
+        >
+          <PersonSelect people={people} />
+        </ActionForm>
         <ul>
-          {checks.slice(0, 20).map((c) => (
-            <li key={c.id}>
-              {c.personId} — {c.status}
+          {checks.map((check) => (
+            <li key={check.id}>
+              {nameOf(check.personId)}: {check.status} (simulated)
             </li>
           ))}
         </ul>
-      ) : (
-        <p>No checks or API not running.</p>
-      )}
+      </section>
     </main>
   );
 }

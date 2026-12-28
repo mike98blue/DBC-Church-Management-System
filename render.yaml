@@ -9,7 +9,8 @@ services:
     region: oregon
     branch: render-staging
     buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm --filter "@churchos/api..." run build
-    startCommand: pnpm --filter @churchos/api run start:staging
+    # Started with node directly: pnpm adds noticeable time to each cold start.
+    startCommand: node apps/api/dist/staging.js
     healthCheckPath: /healthz
     envVars:
       - key: NODE_VERSION
@@ -30,7 +31,7 @@ services:
     region: oregon
     branch: render-staging
     buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm --filter @churchos/admin run build
-    startCommand: pnpm --filter @churchos/admin run start
+    startCommand: node apps/admin/node_modules/next/dist/bin/next start apps/admin
     healthCheckPath: /healthz
     envVars:
       - key: NODE_VERSION
@@ -45,6 +46,8 @@ services:
           type: web
           name: churchos-api
           envVarKey: STAGING_AUTH_SECRET
+      - key: CHURCH_TIMEZONE
+        value: America/Phoenix
       - key: NEXT_PUBLIC_API_URL
         fromService:
           type: web
@@ -58,13 +61,15 @@ services:
     region: oregon
     branch: render-staging
     buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm --filter @churchos/web run build
-    startCommand: pnpm --filter @churchos/web run start
+    startCommand: node apps/web/node_modules/next/dist/bin/next start apps/web
     healthCheckPath: /
     envVars:
       - key: NODE_VERSION
         value: 24
       - key: NODE_ENV
         value: production
+      - key: CHURCH_TIMEZONE
+        value: America/Phoenix
       - key: NEXT_PUBLIC_API_URL
         fromService:
           type: web

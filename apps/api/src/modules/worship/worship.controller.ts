@@ -40,6 +40,12 @@ export class WorshipController {
     return this.worship.createService(dto);
   }
 
+  @Get('services')
+  async listServices(@CurrentActor() actor: Actor | null) {
+    assertPermission(actor, PERMISSIONS.WORSHIP_READ);
+    return this.worship.listServices();
+  }
+
   @Get('services/:id')
   async getService(@CurrentActor() actor: Actor | null, @Param('id', ParseUUIDPipe) id: string) {
     assertPermission(actor, PERMISSIONS.WORSHIP_READ);

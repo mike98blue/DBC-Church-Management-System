@@ -25,11 +25,7 @@ export default async function MinistriesPage() {
           ))}
         </ul>
       ) : (
-        <p>
-          Ministry content from Payload CMS (<code>ministries</code> collection, ADR 0005). Run the
-          CMS (<code>pnpm --filter @churchos/cms dev</code> → <code>http://localhost:3002</code>) to
-          see live entries.
-        </p>
+        <p>Our ministries will be listed here soon.</p>
       )}
     </main>
   );

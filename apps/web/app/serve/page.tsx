@@ -2,10 +2,9 @@ export default function ServePage() {
   return (
     <main>
       <h1>Serve / Volunteer</h1>
-      <p>Find your place to serve — ministry teams and volunteer opportunities.</p>
       <p>
-        Browse <a href="/portal/groups">Groups</a> or check{' '}
-        <a href="/volunteer">Volunteer Calendar</a>.
+        There are many ways to serve. Speak to a member of staff to find a team that fits you, or
+        see <a href="/portal/events">upcoming events</a>.
       </p>
     </main>
   );

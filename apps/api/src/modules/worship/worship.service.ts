@@ -1,5 +1,5 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
-import { asc, eq } from 'drizzle-orm';
+import { asc, desc, eq } from 'drizzle-orm';
 import { serviceItems, services, songs } from '@churchos/db';
 import type { Database } from '@churchos/db';
 
@@ -40,6 +40,11 @@ export class WorshipService {
       .returning();
     if (!row) throw new Error('Failed to create service');
     return row;
+  }
+
+  async listServices() {
+    const db = this.requireDb();
+    return db.select().from(services).orderBy(desc(services.serviceDate));
   }
 
   async getService(id: string) {

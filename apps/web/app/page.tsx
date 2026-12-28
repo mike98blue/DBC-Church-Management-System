@@ -2,31 +2,32 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Home',
-  description: 'Welcome to DBC Church — join us this Sunday.',
+  description: 'Welcome to DBC Church.',
 };
+
+const LINKS = [
+  ['/visit', 'Visit / New Here'],
+  ['/portal/events', 'Events'],
+  ['/ministries', 'Ministries'],
+  ['/sermons', 'Sermons'],
+  ['/serve', 'Serve'],
+  ['/give', 'Give'],
+  ['/about', 'About'],
+  ['/contact', 'Contact'],
+];
 
 export default function HomePage() {
   return (
     <main>
       <h1>DBC Church</h1>
-      <p>
-        Welcome — we&apos;re a church-owned community building a platform for ministries, groups,
-        events, and giving. This site is the public front door (blueprint Epic D).
-      </p>
+      <p>Welcome. This is a test version of our new website, and more is being added.</p>
       <nav aria-label="Primary">
         <ul>
-          <li>
-            <a href="/ministries">Ministries</a>
-          </li>
-          <li>
-            <a href="/sermons">Sermons</a>
-          </li>
-          <li>
-            <a href="/about">About</a>
-          </li>
-          <li>
-            <a href="/visit">Visit / New Here</a>
-          </li>
+          {LINKS.map(([href, label]) => (
+            <li key={href}>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
     </main>

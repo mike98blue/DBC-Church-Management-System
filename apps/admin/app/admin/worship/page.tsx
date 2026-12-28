@@ -1,47 +1,66 @@
+import Link from 'next/link';
+import { ActionForm } from '@/components/ActionForm';
 import { apiFetch } from '@/lib/api';
 
 export default async function AdminWorshipPage() {
-  let services: { id: string; title: string; serviceDate: string }[] = [];
-  try {
-    // Worship services are at GET /api/v1/worship/services/:id, list via GET /worship/services
-    services = await apiFetch<{ id: string; title: string; serviceDate: string }[]>(
-      '/api/v1/worship/services',
-    );
-    if (!Array.isArray(services)) services = [];
-  } catch {
-    try {
-      const data = await apiFetch<{ id: string; title: string }[]>('/api/v1/worship/services');
-      services = Array.isArray(data)
-        ? (data as { id: string; title: string; serviceDate: string }[])
-        : [];
-    } catch {}
-  }
+  const [services, songs] = await Promise.all([
+    apiFetch<{ id: string; title: string; serviceDate: string }[]>('/api/v1/worship/services'),
+    apiFetch<{ id: string; title: string; author: string | null; key: string | null }[]>(
+      '/api/v1/worship/songs',
+    ),
+  ]);
 
   return (
     <main>
-      <h1>Worship — Services & Teams</h1>
-      <p>
-        Services with ordered items (songs, readings, etc.). APIs:{' '}
-        <code>POST /worship/services</code>, <code>POST /worship/services/:id/items</code> (
-        <code>worship.manage</code>), <code>GET /worship/services/:id</code> (
-        <code>worship.read</code>).
-      </p>
-      <form>
-        <input name="title" placeholder="Service title (e.g. Sunday AM)" />
-        <input name="serviceDate" type="date" />
-        <button type="submit">Create service (worship.manage)</button>
-      </form>
-      {services.length > 0 ? (
+      <h1>Worship</h1>
+      <section>
+        <h2>Plan a service</h2>
+        <ActionForm path="/api/v1/worship/services" submit="Add service" success="Service added.">
+          <label>
+            Title
+            <input name="title" required maxLength={200} />
+          </label>
+          <label>
+            Date
+            <input name="serviceDate" type="date" required />
+          </label>
+        </ActionForm>
         <ul>
-          {services.slice(0, 20).map((s) => (
-            <li key={s.id}>
-              {s.title} — {s.serviceDate}
+          {services.map((service) => (
+            <li key={service.id}>
+              <Link href={`/admin/worship/${service.id}`}>{service.title}</Link>,{' '}
+              {service.serviceDate}
             </li>
           ))}
         </ul>
-      ) : (
-        <p>No services or API not running.</p>
-      )}
+        {services.length === 0 && <p>No services planned yet.</p>}
+      </section>
+      <section>
+        <h2>Songs</h2>
+        <ActionForm path="/api/v1/worship/songs" submit="Add song" success="Song added.">
+          <label>
+            Title
+            <input name="title" required maxLength={200} />
+          </label>
+          <label>
+            Author (optional)
+            <input name="author" />
+          </label>
+          <label>
+            Key (optional)
+            <input name="key" size={5} />
+          </label>
+        </ActionForm>
+        <ul>
+          {songs.map((song) => (
+            <li key={song.id}>
+              {song.title}
+              {song.author && `, ${song.author}`}
+              {song.key && ` (${song.key})`}
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

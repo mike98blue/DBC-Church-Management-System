@@ -15,7 +15,7 @@ export default async function AboutPage() {
       {content ? (
         <div dangerouslySetInnerHTML={{ __html: String(content) }} />
       ) : (
-        <p>Our story — managed in Payload CMS.</p>
+        <p>Our story is coming soon.</p>
       )}
     </main>
   );

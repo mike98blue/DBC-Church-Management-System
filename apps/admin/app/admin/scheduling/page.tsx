@@ -1,33 +1,56 @@
+import { ActionForm } from '@/components/ActionForm';
+import { PersonSelect } from '@/components/PersonSelect';
 import { apiFetch } from '@/lib/api';
+import { listAllPeople, nameLookup } from '@/lib/people';
 
 export default async function AdminSchedulingPage() {
-  let assignments: { id: string; personId: string; scheduledFor: string }[] = [];
-  try {
-    assignments = await apiFetch<{ id: string; personId: string; scheduledFor: string }[]>(
+  const [assignments, people] = await Promise.all([
+    apiFetch<{ id: string; personId: string; role: string | null; scheduledFor: string }[]>(
       '/api/v1/scheduling/assignments',
-    );
-    if (!Array.isArray(assignments)) assignments = [];
-  } catch {}
+    ),
+    listAllPeople(),
+  ]);
+  const nameOf = nameLookup(people);
 
   return (
     <main>
-      <h1>Scheduling — Volunteer Assignments</h1>
-      <p>
-        Manage availability and assignments. APIs: <code>POST /scheduling/availability</code>,{' '}
-        <code>GET /scheduling/availability?personId=</code>,{' '}
-        <code>POST /scheduling/assignments</code>.
-      </p>
-      {assignments.length > 0 ? (
-        <ul>
-          {assignments.slice(0, 20).map((a) => (
-            <li key={a.id}>
-              {a.personId} — {a.scheduledFor}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No assignments or API not running.</p>
-      )}
+      <h1>Volunteers</h1>
+      <section>
+        <h2>Schedule a volunteer</h2>
+        <ActionForm
+          path="/api/v1/scheduling/assignments"
+          submit="Schedule"
+          success="Volunteer scheduled."
+        >
+          <PersonSelect people={people} />
+          <label>
+            Date
+            <input name="scheduledFor" type="date" required />
+          </label>
+          <label>
+            Role (optional)
+            <input name="role" />
+          </label>
+        </ActionForm>
+      </section>
+      <section>
+        <h2>Schedule</h2>
+        {assignments.length > 0 ? (
+          <table>
+            <tbody>
+              {assignments.map((row) => (
+                <tr key={row.id}>
+                  <td>{row.scheduledFor}</td>
+                  <td>{nameOf(row.personId)}</td>
+                  <td>{row.role ?? 'Volunteer'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p>Nobody is scheduled yet.</p>
+        )}
+      </section>
     </main>
   );
 }

@@ -1,56 +1,61 @@
+import { ActionForm } from '@/components/ActionForm';
+import { PersonSelect } from '@/components/PersonSelect';
 import { apiFetch } from '@/lib/api';
+import { listAllPeople, nameLookup } from '@/lib/people';
+import { formatDateTime } from '@/lib/time';
 
 export default async function EventAdminPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  let event: { id: string; title: string } | null = null;
-  let registrations: { id: string; status: string }[] = [];
-  let attendance: { id: string; personId: string }[] = [];
-
-  try {
-    event = await apiFetch<{ id: string; title: string }>(`/api/v1/events/${id}`);
-  } catch {}
-  try {
-    const regs = await apiFetch<{ id: string; status: string }[] | { data: unknown[] }>(
+  const id = encodeURIComponent((await params).id);
+  const [event, registrations, attendance, people] = await Promise.all([
+    apiFetch<{ id: string; title: string; startsAt: string; location: string | null }>(
+      `/api/v1/events/${id}`,
+    ),
+    apiFetch<{ id: string; personId: string | null; guestName: string | null }[]>(
       `/api/v1/events/${id}/registrations`,
-    );
-    registrations = Array.isArray(regs) ? (regs as { id: string; status: string }[]) : [];
-  } catch {}
-  try {
-    const att = await apiFetch<{ id: string; personId: string }[] | { data: unknown[] }>(
-      `/api/v1/events/${id}/attendance`,
-    );
-    attendance = Array.isArray(att) ? (att as { id: string; personId: string }[]) : [];
-  } catch {}
+    ),
+    apiFetch<{ id: string; personId: string }[]>(`/api/v1/events/${id}/attendance`),
+    listAllPeople(),
+  ]);
+  const nameOf = nameLookup(people);
+  const attended = new Set(attendance.map((row) => row.personId));
 
   return (
     <main>
-      <h1>Event — {event?.title ?? id}</h1>
+      <h1>{event.title}</h1>
       <p>
-        Admin view: <code>GET /events/:id/registrations</code> (<code>events.manage</code>) and{' '}
-        <code>GET /events/:id/attendance</code> (<code>attendance.record</code>).
+        {formatDateTime(event.startsAt)}
+        {event.location && `, ${event.location}`}
       </p>
-      <h2>Registrations ({registrations.length})</h2>
-      {registrations.length > 0 ? (
+      <section>
+        <h2>Registrations ({registrations.length})</h2>
         <ul>
-          {registrations.slice(0, 20).map((r) => (
-            <li key={r.id}>
-              {r.id} — {r.status}
-            </li>
+          {registrations.map((row) => (
+            <li key={row.id}>{row.guestName ?? nameOf(row.personId)}</li>
           ))}
         </ul>
-      ) : (
-        <p>No registrations or API not running.</p>
-      )}
-      <h2>Attendance ({attendance.length})</h2>
-      {attendance.length > 0 ? (
+        <ActionForm
+          path={`/api/v1/events/${event.id}/registrations`}
+          submit="Register"
+          success="Registered."
+        >
+          <PersonSelect people={people} />
+        </ActionForm>
+      </section>
+      <section>
+        <h2>Attendance ({attendance.length})</h2>
         <ul>
-          {attendance.slice(0, 20).map((a) => (
-            <li key={a.id}>{a.personId}</li>
+          {attendance.map((row) => (
+            <li key={row.id}>{nameOf(row.personId)}</li>
           ))}
         </ul>
-      ) : (
-        <p>No attendance yet.</p>
-      )}
+        <ActionForm
+          path={`/api/v1/events/${event.id}/attendance`}
+          submit="Mark present"
+          success="Attendance recorded."
+        >
+          <PersonSelect people={people.filter((person) => !attended.has(person.id))} />
+        </ActionForm>
+      </section>
     </main>
   );
 }
