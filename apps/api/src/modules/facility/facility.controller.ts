@@ -15,7 +15,6 @@ import {
   CreateReservationDto,
   CreateRoomDto,
 } from './dto/create-facility.dto.js';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { FacilityService } from './facility.service.js';
 
 @Controller('api/v1/facilities')

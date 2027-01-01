@@ -52,7 +52,9 @@ export default async function AdminPeoplePage({
             <input name="q" defaultValue={q} />
           </label>
           <button type="submit">Search</button>
-          <a href="/admin/people/export">Export CSV</a>
+          <a href="/admin/people/export" download>
+            Export CSV
+          </a>
         </form>
         <p className="muted">
           {total} total, page {page} of {pages}

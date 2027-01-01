@@ -7,7 +7,7 @@ services:
     runtime: node
     plan: free
     region: oregon
-    branch: render-staging
+    branch: main
     buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm --filter "@churchos/api..." run build
     # Started with node directly: pnpm adds noticeable time to each cold start.
     startCommand: node apps/api/dist/staging.js
@@ -29,7 +29,7 @@ services:
     runtime: node
     plan: free
     region: oregon
-    branch: render-staging
+    branch: main
     buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm --filter @churchos/admin run build
     startCommand: node apps/admin/node_modules/next/dist/bin/next start apps/admin
     healthCheckPath: /healthz
@@ -59,7 +59,7 @@ services:
     runtime: node
     plan: free
     region: oregon
-    branch: render-staging
+    branch: main
     buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm --filter @churchos/web run build
     startCommand: node apps/web/node_modules/next/dist/bin/next start apps/web
     healthCheckPath: /

@@ -1,6 +1,5 @@
 import { Body, Controller, HttpCode, Post, UsePipes, ValidationPipe } from '@nestjs/common';
 import { IsOptional, IsString } from 'class-validator';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { BounceService } from './bounce.service.js';
 import { type BounceEvent } from './bounce.service.js';
 

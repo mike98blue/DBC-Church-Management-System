@@ -1,5 +1,4 @@
 import { Controller, Get, Header } from '@nestjs/common';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CalendarService } from './calendar.service.js';
 
 @Controller('api/v1/calendar')
