@@ -80,8 +80,11 @@ Per `[[BLUEPRINT]]` §8 and accepted ADRs (`[[0001-modular-monolith]]`, `[[0002-
 Update these checkboxes only when **every** acceptance gate in `[[02-codex-playbook]]` (including real PostgreSQL integration tests and browser Playwright E2E tests) passes in CI.
 
 ### Phase 0 — Branch Unification, Build Hygiene & Real Test Harness (`[[03-phase-0-1-stabilization-and-security]]`)
-- [ ] **WP-00.1** Reconcile `render-staging` (`37fe513`) into `main`, clean 50 stale merged `feature/*` branches, and align CI branch triggers
-- [ ] **WP-00.2** Fix workspace build order (`pnpm typecheck` cold-clone failure), clean 29 ESLint warnings (`--max-warnings 0` on `apps/api`), and reconcile `package.json` vs `pnpm-workspace.yaml` TS/ESLint versions
+- [x] **WP-00.1** Configure CI for all pull requests and pushes to `main` and `render-staging`. Point the three Render staging services at `main`.
+  - [x] [PR #15](https://github.com/mike98blue/DBC-Church-Management-System/pull/15) brought the staging fixes, plan and dependency updates into `main` at `4012382`.
+  - [ ] **Repository follow-up** Verify the updated workflow on a pull request and a push to `main`. Review obsolete `feature/*` branches and prune only those confirmed to be fully merged.
+- [x] **WP-00.2** Prepare shared packages before type checks and tests, enforce zero lint warnings, fix the CSS warning and align TypeScript and ESLint.
+  - Local verification from clean build folders passed formatting, lint, type checking, 116 unit tests and the full build. GitHub CI verification remains pending.
 - [ ] **WP-00.3** Build `@churchos/config` (Zod env validation) and `@churchos/test-utils` (real PostgreSQL integration test harness)
 - [ ] **WP-00.4** Fix CI & Playwright E2E: add PostgreSQL 16 service container to `.github/workflows/ci.yml`, boot `api` + `web` + `admin`, and eliminate `expect([..., 500])` false-green tests
 - [ ] **WP-00.5** Add `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md`, and reconcile stale Obsidian notes

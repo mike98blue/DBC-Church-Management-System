@@ -13,7 +13,6 @@ import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
 import { CreateTemplateDto } from './dto/create-template.dto.js';
 import { SendGroupEmailDto } from './dto/send-group-email.dto.js';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CommunicationsService } from './communications.service.js';
 
 @Controller('api/v1/communications')

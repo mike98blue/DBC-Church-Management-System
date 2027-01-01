@@ -12,7 +12,6 @@ import {
 import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
 import { AddServiceItemDto, CreateServiceDto, CreateSongDto } from './dto/create-worship.dto.js';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { WorshipService } from './worship.service.js';
 
 @Controller('api/v1/worship')

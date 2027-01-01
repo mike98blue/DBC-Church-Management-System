@@ -12,7 +12,6 @@ import {
 import { assertCanAccessResource, PERMISSIONS, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
 import { AddCareNoteDto, CreateCareCaseDto, CreatePrayerDto } from './dto/create-care.dto.js';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CareService } from './care.service.js';
 
 @Controller('api/v1/care')

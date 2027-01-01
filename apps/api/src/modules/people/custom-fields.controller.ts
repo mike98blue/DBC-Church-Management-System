@@ -10,7 +10,6 @@ import {
 } from '@nestjs/common';
 import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { CustomFieldsService } from './custom-fields.service.js';
 import { CreateFieldDefinitionDto, SetFieldValueDto } from './dto/custom-field.dto.js';
 

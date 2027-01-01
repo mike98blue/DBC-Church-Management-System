@@ -15,7 +15,6 @@ import { RateLimit } from '../../common/guards/rate-limit.guard.js';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
 import { CreateFormDto } from './dto/create-form.dto.js';
 import { SubmitFormDto } from './dto/submit-form.dto.js';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { FormsService } from './forms.service.js';
 
 @Controller('api/v1/forms')

@@ -2,7 +2,6 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import { householdMembers, households } from '@churchos/db';
 import type { Database } from '@churchos/db';
-// eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { AuditService } from '../audit/audit.service.js';
 import type { AddMemberDto } from './dto/add-member.dto.js';
 import type { CreateHouseholdDto } from './dto/create-household.dto.js';
