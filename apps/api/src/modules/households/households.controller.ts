@@ -13,8 +13,8 @@ import {
 } from '@nestjs/common';
 import { assertCanAccessResource, PERMISSIONS, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
-import type { AddMemberDto } from './dto/add-member.dto.js';
-import type { CreateHouseholdDto } from './dto/create-household.dto.js';
+import { AddMemberDto } from './dto/add-member.dto.js';
+import { CreateHouseholdDto } from './dto/create-household.dto.js';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { HouseholdsService } from './households.service.js';
 

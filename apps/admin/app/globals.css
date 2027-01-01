@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1d2733;
+  background: #f6f7f9;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  background: #1f3a4d;
+}
+nav a,
+nav strong {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+section {
+  background: #fff;
+  border: 1px solid #dde2e8;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+h1 {
+  font-size: 1.5rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #98a4b1;
+  border-radius: 6px;
+  background: #fff;
+}
+button {
+  background: #1f5f86;
+  border-color: #1f5f86;
+  color: #fff;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+button.quiet {
+  background: #fff;
+  color: #9b2c2c;
+  border-color: #d3a5a5;
+  padding: 0.15rem 0.5rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #e6eaee;
+  vertical-align: top;
+}
+.scroll {
+  overflow-x: auto;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.stats > div {
+  flex: 1 1 10rem;
+  background: #fff;
+  border: 1px solid #dde2e8;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.stats strong {
+  display: block;
+  font-size: 1.75rem;
+}
+.notice {
+  background: #fff8e6;
+  border: 1px solid #ecd9a3;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+.ok,
+.error {
+  flex-basis: 100%;
+  margin: 0;
+}
+.ok {
+  color: #1f6b3a;
+}
+.error {
+  color: #9b2c2c;
+}
+.code {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.muted {
+  color: #5b6773;
+}

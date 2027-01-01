@@ -17,8 +17,8 @@ import { assertCanAccessResource, PERMISSIONS, type Actor } from '@churchos/auth
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
 
 import { ReportingService } from '../reporting/reporting.service.js';
-import type { CreatePersonDto } from './dto/create-person.dto.js';
-import type { UpdatePersonDto } from './dto/update-person.dto.js';
+import { CreatePersonDto } from './dto/create-person.dto.js';
+import { UpdatePersonDto } from './dto/update-person.dto.js';
 
 import { PeopleService } from './people.service.js';
 

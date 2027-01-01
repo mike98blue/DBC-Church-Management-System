@@ -3,14 +3,8 @@ export default function ContactPage() {
     <main>
       <h1>Contact</h1>
       <p>
-        Get in touch — this form POSTs to <code>/api/v1/forms/:id/submissions</code> (contact form).
+        The contact form is not available yet. Please speak to a member of staff in person for now.
       </p>
-      <form>
-        <input name="name" placeholder="Name" />
-        <input name="email" type="email" placeholder="Email" />
-        <textarea name="message" placeholder="Message" />
-        <button type="submit">Send</button>
-      </form>
     </main>
   );
 }

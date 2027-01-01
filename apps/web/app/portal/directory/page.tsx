@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import { apiFetch } from '@/lib/api';
 
 const MOCK_PERSON_ID = '00000000-0000-0000-0000-000000000001';
 
-export default function DirectoryPage({ searchParams }: { searchParams?: { q?: string } }) {
-  const q = searchParams?.q?.trim() ?? '';
+export default function DirectoryPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const q = use(searchParams).q?.trim() ?? '';
   const [entries, setEntries] = useState<{ id: string; firstName: string; lastName: string }[]>([]);
   const [prefs, setPrefs] = useState({
     showInDirectory: false,

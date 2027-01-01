@@ -32,7 +32,40 @@
     "/api/v1/people": {
       "get": {
         "operationId": "list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -45,6 +78,16 @@
       "post": {
         "operationId": "create",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePersonDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -58,7 +101,16 @@
     "/api/v1/people/{id}": {
       "get": {
         "operationId": "get",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -70,7 +122,26 @@
       },
       "patch": {
         "operationId": "update",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePersonDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -84,7 +155,16 @@
     "/api/v1/households": {
       "get": {
         "operationId": "list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -97,6 +177,16 @@
       "post": {
         "operationId": "create",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateHouseholdDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -110,7 +200,16 @@
     "/api/v1/households/{id}": {
       "get": {
         "operationId": "get",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -124,7 +223,26 @@
     "/api/v1/households/{id}/members": {
       "post": {
         "operationId": "addMember",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddMemberDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -138,7 +256,24 @@
     "/api/v1/households/{id}/members/{personId}": {
       "delete": {
         "operationId": "removeMember",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "personId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "204": {
             "description": ""
@@ -152,7 +287,32 @@
     "/api/v1/events": {
       "get": {
         "operationId": "list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "includePrivate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "occurrences",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "horizonDays",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -165,6 +325,16 @@
       "post": {
         "operationId": "create",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEventDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -178,7 +348,16 @@
     "/api/v1/events/{id}": {
       "get": {
         "operationId": "get",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -192,7 +371,26 @@
     "/api/v1/events/{id}/registrations": {
       "post": {
         "operationId": "register",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -204,7 +402,16 @@
       },
       "get": {
         "operationId": "listRegistrations",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -218,7 +425,16 @@
     "/api/v1/events/{id}/attendance": {
       "post": {
         "operationId": "recordAttendance",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "201": {
             "description": ""
@@ -230,7 +446,16 @@
       },
       "get": {
         "operationId": "listAttendance",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -245,6 +470,16 @@
       "post": {
         "operationId": "create",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFormDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -270,7 +505,16 @@
     "/api/v1/forms/{id}": {
       "get": {
         "operationId": "get",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -284,7 +528,26 @@
     "/api/v1/forms/{id}/submissions": {
       "post": {
         "operationId": "submit",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitFormDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -296,7 +559,16 @@
       },
       "get": {
         "operationId": "listSubmissions",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -310,7 +582,16 @@
     "/api/v1/forms/{id}/submissions/export": {
       "get": {
         "operationId": "exportSubmissions",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -337,6 +618,16 @@
       "post": {
         "operationId": "create",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGroupDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -350,7 +641,16 @@
     "/api/v1/groups/{id}": {
       "get": {
         "operationId": "get",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -364,7 +664,26 @@
     "/api/v1/groups/{id}/members": {
       "post": {
         "operationId": "addMember",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddGroupMemberDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -378,7 +697,24 @@
     "/api/v1/groups/{id}/members/{personId}": {
       "delete": {
         "operationId": "removeMember",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "personId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "204": {
             "description": ""
@@ -393,6 +729,16 @@
       "post": {
         "operationId": "send",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendGroupEmailDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -421,6 +767,16 @@
       "post": {
         "operationId": "createTemplate",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTemplateDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -446,7 +802,16 @@
     "/api/v1/communications/unsubscribe/{personId}": {
       "post": {
         "operationId": "unsubscribe",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "204": {
             "description": ""
@@ -461,6 +826,16 @@
       "post": {
         "operationId": "handle",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BounceWebhookDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -475,6 +850,16 @@
       "post": {
         "operationId": "send",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendSmsDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -501,6 +886,16 @@
       "post": {
         "operationId": "createFund",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFundDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -515,6 +910,16 @@
       "post": {
         "operationId": "checkout",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCheckoutDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -543,6 +948,16 @@
       "post": {
         "operationId": "createManualEntry",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateManualEntryDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -556,7 +971,16 @@
     "/api/v1/giving/contributions/{id}/refund": {
       "post": {
         "operationId": "refund",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "201": {
             "description": ""
@@ -584,7 +1008,16 @@
     "/api/v1/giving/webhook": {
       "post": {
         "operationId": "webhook",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "stripe-signature",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -598,7 +1031,32 @@
     "/api/v1/giving/statements/{donorId}": {
       "get": {
         "operationId": "generate",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "donorId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -641,6 +1099,16 @@
       "post": {
         "operationId": "preview",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -655,6 +1123,16 @@
       "post": {
         "operationId": "createPrayer",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePrayerDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -681,6 +1159,16 @@
       "post": {
         "operationId": "createCase",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCareCaseDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -694,7 +1182,16 @@
     "/api/v1/care/cases/{id}": {
       "get": {
         "operationId": "getCase",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -708,7 +1205,26 @@
     "/api/v1/care/cases/{id}/notes": {
       "post": {
         "operationId": "addNote",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCareNoteDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -723,6 +1239,16 @@
       "post": {
         "operationId": "setAvailability",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAvailabilityDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -734,7 +1260,16 @@
       },
       "get": {
         "operationId": "listAvailability",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -749,6 +1284,16 @@
       "post": {
         "operationId": "createAssignment",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAssignmentDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -760,7 +1305,16 @@
       },
       "get": {
         "operationId": "listAssignments",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -787,6 +1341,16 @@
       "post": {
         "operationId": "create",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFacilityDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -813,6 +1377,16 @@
       "post": {
         "operationId": "createRoom",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRoomDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -826,7 +1400,16 @@
     "/api/v1/facilities/reservations": {
       "get": {
         "operationId": "listReservations",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "roomId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -839,6 +1422,16 @@
       "post": {
         "operationId": "createReservation",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReservationDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -853,6 +1446,16 @@
       "post": {
         "operationId": "createSong",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSongDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -879,8 +1482,30 @@
       "post": {
         "operationId": "createService",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateServiceDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Worship"
+        ]
+      },
+      "get": {
+        "operationId": "listServices",
+        "parameters": [],
+        "responses": {
+          "200": {
             "description": ""
           }
         },
@@ -892,7 +1517,16 @@
     "/api/v1/worship/services/{id}": {
       "get": {
         "operationId": "getService",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -906,7 +1540,26 @@
     "/api/v1/worship/services/{id}/items": {
       "post": {
         "operationId": "addItem",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddServiceItemDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -921,6 +1574,16 @@
       "post": {
         "operationId": "checkIn",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckInDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -934,7 +1597,26 @@
     "/api/v1/checkin/{id}/check-out": {
       "post": {
         "operationId": "checkOut",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckOutDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -948,7 +1630,24 @@
     "/api/v1/checkin/roster": {
       "get": {
         "operationId": "roster",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "eventId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "roomId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -977,6 +1676,16 @@
       "post": {
         "operationId": "request",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestCheckDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -988,7 +1697,16 @@
       },
       "get": {
         "operationId": "list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1003,6 +1721,16 @@
       "post": {
         "operationId": "upsert",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertUserDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -1028,7 +1756,16 @@
     "/api/v1/admin/users/by-subject": {
       "get": {
         "operationId": "bySubject",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "subject",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1042,7 +1779,40 @@
     "/api/v1/admin/audit": {
       "get": {
         "operationId": "list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "resourceType",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "actorId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1071,6 +1841,16 @@
       "post": {
         "operationId": "create",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTagDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -1097,6 +1877,16 @@
       "post": {
         "operationId": "assign",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagPersonDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -1110,7 +1900,24 @@
     "/api/v1/tags/{personId}/{tagName}": {
       "delete": {
         "operationId": "unassign",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tagName",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "204": {
             "description": ""
@@ -1124,7 +1931,16 @@
     "/api/v1/tags/person/{personId}": {
       "get": {
         "operationId": "personTags",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1139,6 +1955,16 @@
       "post": {
         "operationId": "createDefinition",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFieldDefinitionDto"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": ""
@@ -1164,7 +1990,26 @@
     "/api/v1/custom-fields/values": {
       "post": {
         "operationId": "setValue",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetFieldValueDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -1176,7 +2021,16 @@
       },
       "get": {
         "operationId": "getValues",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1190,7 +2044,16 @@
     "/api/v1/directory": {
       "get": {
         "operationId": "list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1204,7 +2067,16 @@
     "/api/v1/directory/preferences/{personId}": {
       "get": {
         "operationId": "getPreferences",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -1216,7 +2088,26 @@
       },
       "put": {
         "operationId": "updatePreferences",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "personId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateDirectoryDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -1231,6 +2122,16 @@
       "post": {
         "operationId": "check",
         "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicateCheckDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -1258,6 +2159,163 @@
         "type": "http"
       }
     },
-    "schemas": {}
+    "schemas": {
+      "CreatePersonDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdatePersonDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateHouseholdDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AddMemberDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateEventDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "RegisterDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateFormDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "SubmitFormDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateGroupDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AddGroupMemberDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "SendGroupEmailDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateTemplateDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "BounceWebhookDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "SendSmsDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateFundDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateCheckoutDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateManualEntryDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "PreviewDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreatePrayerDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateCareCaseDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AddCareNoteDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateAvailabilityDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateAssignmentDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateFacilityDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateRoomDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateReservationDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateSongDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateServiceDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "AddServiceItemDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CheckInDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CheckOutDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "RequestCheckDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpsertUserDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateTagDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "TagPersonDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateFieldDefinitionDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "SetFieldValueDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdateDirectoryDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "DuplicateCheckDto": {
+        "type": "object",
+        "properties": {}
+      }
+    }
   }
 }

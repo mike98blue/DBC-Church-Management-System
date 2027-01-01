@@ -13,8 +13,8 @@ import {
 } from '@nestjs/common';
 import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
-import type { CreateEventDto } from './dto/create-event.dto.js';
-import type { RegisterDto } from './dto/register.dto.js';
+import { CreateEventDto } from './dto/create-event.dto.js';
+import { RegisterDto } from './dto/register.dto.js';
 
 import { EventsService } from './events.service.js';
 

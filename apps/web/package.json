@@ -1,15 +1,16 @@
-﻿{
+{
   "name": "@churchos/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --port 3000",
-    "build": "tsc -p tsconfig.json",
+    "build": "next build",
+    "start": "next start",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
-    "next": "^15.5.24",
+    "next": "^15.5.28",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

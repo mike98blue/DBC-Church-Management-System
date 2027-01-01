@@ -8,6 +8,7 @@ function mockService(): WorshipService {
     createSong: vi.fn().mockResolvedValue({ id: 's1' }),
     listSongs: vi.fn().mockResolvedValue([]),
     createService: vi.fn().mockResolvedValue({ id: 'svc1' }),
+    listServices: vi.fn().mockResolvedValue([{ id: 'svc1' }]),
     getService: vi.fn().mockResolvedValue({ id: 'svc1', items: [] }),
     addItem: vi.fn().mockResolvedValue({ id: 'item1' }),
   } as unknown as WorshipService;
@@ -26,8 +27,14 @@ describe('WorshipController', () => {
   it('requires worship.read for list', async () => {
     const c = new WorshipController(mockService());
     await expect(c.listSongs(null)).rejects.toThrow(ForbiddenException);
+    await expect(c.listServices(null)).rejects.toThrow(ForbiddenException);
     await expect(c.getService(null, '00000000-0000-0000-0000-000000000001')).rejects.toThrow(
       ForbiddenException,
     );
+  });
+  it('lists services for worship.read', async () => {
+    const c = new WorshipController(mockService());
+    const actor = { id: 'u1', permissions: ['worship.read' as const] };
+    await expect(c.listServices(actor)).resolves.toEqual([{ id: 'svc1' }]);
   });
 });

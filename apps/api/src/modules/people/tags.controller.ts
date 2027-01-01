@@ -14,7 +14,7 @@ import { PERMISSIONS, assertPermission, type Actor } from '@churchos/auth';
 import { CurrentActor } from '../../common/decorators/current-actor.decorator.js';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
 import { TagsService } from './tags.service.js';
-import type { CreateTagDto, TagPersonDto } from './dto/create-tag.dto.js';
+import { CreateTagDto, TagPersonDto } from './dto/create-tag.dto.js';
 
 @Controller('api/v1/tags')
 @UsePipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }))

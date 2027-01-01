@@ -238,6 +238,22 @@ export class GivingService {
         donor = created;
       }
 
+      // Check numbers are only unique per donor; provider transaction IDs are globally unique.
+      const checkReference =
+        params.method === 'check' && params.checkNumber
+          ? `check:${donor.id}:${params.checkNumber}`
+          : null;
+      if (checkReference) {
+        const [duplicate] = await tx
+          .select({ id: contributions.id })
+          .from(contributions)
+          .where(eq(contributions.providerTransactionId, checkReference))
+          .limit(1);
+        if (duplicate) {
+          throw new BadRequestException('This check number is already recorded for this donor');
+        }
+      }
+
       const [contribution] = await tx
         .insert(contributions)
         .values({
@@ -246,8 +262,7 @@ export class GivingService {
           currency: params.currency ?? 'usd',
           status: 'succeeded',
           provider: 'manual',
-          providerTransactionId:
-            params.method === 'check' ? `check:${params.checkNumber ?? ''}` : null,
+          providerTransactionId: checkReference,
         })
         .returning();
       if (!contribution) throw new Error('Failed to create manual contribution');
